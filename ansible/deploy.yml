@@ -1,0 +1,17 @@
+- name: Deploy application containers
+  hosts: app
+  become: true
+
+  serial: 2
+  max_fail_percentage: 25
+
+  tasks:
+    - name: Copy docker-compose file
+      copy:
+        src: ../docker/docker-compose.yml
+        dest: /opt/app/docker-compose.yml
+
+    - name: Run containers
+      command: docker compose up -d
+      args:
+        chdir: /opt/app

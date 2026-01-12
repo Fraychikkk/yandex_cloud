@@ -1,0 +1,27 @@
+- name: Base config for app nodes
+  hosts: app
+  become: true
+
+  serial: 2
+  max_fail_percentage: 25
+  strategy: free
+
+  tasks:
+    - name: Install base packages
+      apt:
+        name:
+          - curl
+          - ca-certificates
+        update_cache: yes
+
+    - name: Install Docker
+      apt:
+        name:
+          - docker.io
+        state: present
+
+    - name: Ensure docker service started
+      service:
+        name: docker
+        state: started
+        enabled: true
